@@ -411,7 +411,7 @@ export const OTHER_PROJECTS = [
       "A bespoke operations platform for VAMP Productions, a Singapore-based live music agency, replacing a manual Excel-and-phone-call workflow. The ops team manages gigs end to end — creating events, slotting ~100 roster musicians through a lineup auto-fill engine, sending WhatsApp invitations via GoHighLevel, and tracking confirmations, declines, and two-cycle payment runs. Musicians get a self-service portal to view bookings, set availability, and message the team. Built around five role-scoped surfaces — Command Centre, Monthly Schedule, Gig Chats, Musician Portal, and Lineup Engine — with magic-link onboarding and role-based access (MASTER, OPS, DESIGNER, MUSICIAN).",
     url: "https://vamp.wibiz.ai",
     role: "Full Stack Developer",
-    tags: ["Next.js 15", "TypeScript", "Prisma", "PostgreSQL", "Railway", "GoHighLevel"],
+    tags: ["Next.js 15", "TypeScript", "PostgreSQL", "Railway", "GoHighLevel"],
     status: "Live",
   },
   {
@@ -438,10 +438,10 @@ export const OTHER_PROJECTS = [
     title: "ApexLynx",
     slug: "apexlynx",
     description:
-      "A multi-portal operations platform for a leisure and membership-card program, with role-scoped access across super-admin, admin, command-centre, club, and cardmember surfaces. The Command Centre dashboard drives daily operations with real-time polling, SLA auto-flagging, and webhook integrations. Staff access is token- and credential-based with HMAC-signed session management.",
+      "A legacy native-http and MySQL app rewritten onto Express, PostgreSQL and React in 2 days: a multi-portal operations platform for a leisure and membership-card program, with role-scoped access across super-admin, admin, command-centre, club, and cardmember surfaces. The Command Centre dashboard drives daily operations with real-time polling, SLA auto-flagging, and webhook integrations. Staff access is token- and credential-based with HMAC-signed session management.",
     url: "https://apexlynx.com",
     role: "Full Stack Developer",
-    tags: ["Node.js", "MySQL", "Webhooks", "RBAC", "Railway"],
+    tags: ["Node.js", "Express", "PostgreSQL", "React", "Webhooks", "RBAC", "Railway"],
     status: "Live",
   },
   {

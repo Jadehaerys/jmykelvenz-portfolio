@@ -156,7 +156,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       {
         label: "Role-Based Access Control",
         description:
-          "Four distinct roles, MASTER, OPS, DESIGNER, and MUSICIAN, each with a purpose-built surface and permission set, so nobody sees more than they need to.",
+          "Four server-enforced roles, MASTER, OPS, DESIGNER, and MUSICIAN, each with a purpose-built surface and permission set, so nobody sees more than they need to.",
       },
       {
         label: "Two-Cycle Payment Tracking",
@@ -169,11 +169,9 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     stack: [
       "Next.js 15",
       "TypeScript",
-      "Prisma",
       "PostgreSQL",
       "Railway",
       "GoHighLevel",
-      "Make.com",
       "Playwright",
     ],
     stackNotes: [
@@ -183,11 +181,11 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       },
       {
         label: "Data layer",
-        text: "Prisma ORM over PostgreSQL, hosted on Railway, modeling gigs, musicians, availability, lineups, and payment cycles as first-class relations.",
+        text: "PostgreSQL hosted on Railway, modeling gigs, musicians, availability, lineups, and payment cycles as first-class relations, with double-booking prevention on every write path.",
       },
       {
         label: "Automation",
-        text: "GoHighLevel API for WhatsApp messaging and Make.com for webhook-driven automation between the platform and the agency's existing CRM workflows.",
+        text: "GoHighLevel API for WhatsApp messaging and webhook-driven automation between the platform and the agency's existing CRM workflows.",
       },
       {
         label: "Testing",
@@ -200,7 +198,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       "In active production use managing a roster of ~100 musicians",
       "Replaced a fully manual Excel-and-phone-call workflow end to end",
       "Five distinct role-scoped surfaces shipped and in daily use",
-      "Automated WhatsApp booking flow via GoHighLevel and Make.com webhooks",
+      "Automated WhatsApp booking flow via GoHighLevel and webhooks",
     ],
   },
 
@@ -369,6 +367,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       "In production use managing a live agent reseller network",
       "Webhook-driven payout logic replacing manual commission tracking",
       "Full agent hierarchy and referral attribution built from scratch",
+      "Taken from MVP to production-ready in 3 days, then through a 30-case QA sprint with all cases passing",
       "Synced in real time with GoHighLevel as the CRM of record",
     ],
   },
@@ -377,7 +376,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     slug: "apexlynx",
     title: "ApexLynx",
     tagline:
-      "A multi-portal operations platform for a leisure membership-card program, driven by a real-time Command Centre with SLA auto-flagging.",
+      "A legacy native-http and MySQL membership-card platform, rewritten onto Express, PostgreSQL and React in 2 days, driven by a real-time Command Centre with SLA auto-flagging.",
     status: "Live",
     url: "https://apexlynx.com",
     role: "Full Stack Developer",
@@ -386,14 +385,14 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     problem:
       "A leisure and membership-card program has to serve very different audiences at once: super-admins overseeing the whole program, admins managing day-to-day operations, club staff handling member interactions on the ground, and cardmembers who just want their membership to work without friction. Serving all of them from one undifferentiated system creates confusion and slows everyone down.",
     problemExtra:
-      "On top of that, service-level agreements around membership requests and issues need active monitoring. Without a system that flags what is at risk of breaching SLA in real time, problems only surface once a member has already had a bad experience.",
+      "On top of that, service-level agreements around membership requests and issues need active monitoring. Without a system that flags what is at risk of breaching SLA in real time, problems only surface once a member has already had a bad experience. The program already ran on a legacy app built on the native Node.js http module and MySQL, and that app was the starting point for this work.",
     solution:
-      "I built a multi-portal platform with role-scoped access across super-admin, admin, command-centre, club, and cardmember surfaces. The Command Centre is the operational core: a real-time dashboard with live polling, automatic SLA flagging on at-risk items, and webhook integrations feeding in program events as they happen. Staff access is secured with token- and credential-based authentication using HMAC-signed session cookies, keeping the system secure without adding friction to daily staff logins.",
+      "I rewrote that legacy native-http and MySQL app onto Express, PostgreSQL and React in 2 days, as a multi-portal platform with role-scoped access across super-admin, admin, command-centre, club, and cardmember surfaces. The Command Centre is the operational core: a real-time dashboard with live polling, automatic SLA flagging on at-risk items, and webhook integrations feeding in program events as they happen. Staff access is secured with token- and credential-based authentication using HMAC-signed session cookies, keeping the system secure without adding friction to daily staff logins.",
     highlights: [
       "5 role-scoped portals",
       "Real-time SLA auto-flagging",
       "HMAC-signed sessions",
-      "Native Node.js HTTP layer",
+      "Legacy app rewritten in 2 days",
     ],
     features: [
       {
@@ -418,24 +417,25 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       },
     ],
     stackIntro:
-      "Built deliberately close to the metal: native Node.js HTTP rather than a heavier framework, for a system where predictable performance mattered more than convenience abstractions.",
+      "Rewritten in 2 days from a legacy native-http and MySQL app onto Express, PostgreSQL and React, keeping the five-role access model and the real-time polling the Command Centre depends on.",
     stack: [
       "Node.js",
-      "MySQL",
+      "Express",
+      "PostgreSQL",
+      "React",
       "HMAC-SHA256",
       "Webhooks",
       "RBAC",
-      "Vanilla JS",
       "Railway",
     ],
     stackNotes: [
       {
         label: "Backend",
-        text: "Node.js using the native HTTP module rather than a framework, giving tight control over request handling for the Command Centre's real-time polling.",
+        text: "Node.js and Express replace the legacy native HTTP layer, serving the Command Centre's real-time polling and enforcing role-based access at the API.",
       },
       {
         label: "Database",
-        text: "MySQL 8 stores program, member, and request data, modeled around the five-role access structure from the ground up.",
+        text: "PostgreSQL replaces the legacy MySQL store, holding program, member, and request data modeled around the five-role access structure.",
       },
       {
         label: "Security",
@@ -443,7 +443,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       },
       {
         label: "Frontend",
-        text: "Vanilla JavaScript for the client-facing surfaces, kept deliberately lightweight given the real-time polling already running in the background.",
+        text: "React for the client-facing surfaces, covering the super-admin, admin, command-centre, club, and cardmember portals.",
       },
     ],
     credibilityIntro:
@@ -451,7 +451,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     credibility: [
       "In active production use across five distinct staff and member roles",
       "Real-time SLA monitoring flagging at-risk items automatically",
-      "Custom HMAC-signed session security built without a framework crutch",
+      "Legacy native-http and MySQL app rewritten onto Express, PostgreSQL and React in 2 days",
       "Handles live webhook integrations feeding program events in real time",
     ],
   },
