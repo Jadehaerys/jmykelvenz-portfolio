@@ -122,7 +122,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       "A full operations platform that replaced a Singapore live music agency's Excel-and-phone-call workflow for booking over 100 roster musicians.",
     status: "Live",
     url: "https://vamp.wibiz.ai",
-    role: "Lead Developer",
+    role: "Full Stack Developer",
     period: "2026",
     theme: "accent",
     problem:
@@ -211,7 +211,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       "A premium golf club membership and tee-time platform with three passwordless portals for members, course staff, and ops.",
     status: "Live",
     url: "https://borderlessclub.wibiz.ai",
-    role: "Lead Developer",
+    role: "Full Stack Developer",
     period: "2026",
     theme: "accent",
     problem:
@@ -295,7 +295,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       "A two-sided partner portal for an AI sales reseller program, tracking agents, referrals, commissions, and payouts end to end.",
     status: "Live",
     url: "https://agents.autosales.wibiz.ai",
-    role: "Lead Developer",
+    role: "Full Stack Developer",
     period: "2026",
     theme: "warm",
     problem:

@@ -46,7 +46,7 @@ export function Navbar() {
         </Link>
 
         {/* ── Desktop links ── */}
-        <ul className="hidden md:flex items-center gap-8" role="list">
+        <ul className="hidden lg:flex items-center gap-8" role="list">
           {SITE.navLinks.map((link) => (
             <li key={link.href}>
               <a
@@ -60,10 +60,10 @@ export function Navbar() {
         </ul>
 
         {/* ── Desktop CTA ── */}
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-3">
           <Button
             as="a"
-            href="/ats-resume.html"
+            href="/resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
             variant="ghost"
@@ -83,7 +83,7 @@ export function Navbar() {
 
         {/* ── Mobile hamburger ── */}
         <button
-          className="md:hidden flex flex-col gap-1.5 p-2 -mr-2 rounded-lg hover:bg-surface transition-colors"
+          className="lg:hidden flex flex-col gap-1.5 p-2 -mr-2 rounded-lg hover:bg-surface transition-colors"
           onClick={() => setMenuOpen((v) => !v)}
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
@@ -110,7 +110,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
-            className="md:hidden bg-bg/95 backdrop-blur-md border-b border-border px-6 pb-6 pt-2"
+            className="lg:hidden bg-bg/95 backdrop-blur-md border-b border-border px-6 pb-6 pt-2"
           >
             <ul className="space-y-4" role="list">
               {SITE.navLinks.map((link) => (
@@ -128,7 +128,7 @@ export function Navbar() {
             <div className="mt-5 pt-5 border-t border-border flex flex-col gap-3">
               <Button
                 as="a"
-                href="/ats-resume.html"
+                href="/resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 variant="ghost"

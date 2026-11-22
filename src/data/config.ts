@@ -10,9 +10,11 @@ export const SITE = {
   fullName:  "Jade Mykel R. Ventic",
   shortName: "Jade Ventic",
   handle:    "jade",
-  headline:  "Building the systems businesses run on.",
+  title:     "AI Engineer",
+  headline:  "Building LLM products for clients.",
+  tagline:   "LLM applications, RAG, agents, voice AI, mobile, integrations",
   subheadline:
-    "Software AI Developer at Prime AI LLC and Full Stack Developer at Digital Benefits Pte. Ltd. Founder of Armonia Information Technology Services, based in Cebu, Philippines. I build full-stack applications, AI systems, and automation for businesses and enterprises, from internal tools that save real hours to client-facing products used by real customers.",
+    "AI engineer building LLM products for clients: a human-approved AI support desk in production, a cited-answer RAG assistant, voice agents and an iPhone app in TestFlight. Delivered five client products and founded an IT services business.",
 
   location: "Cebu, Philippines",
   businessEntity: "Armonia Information Technology Services",
@@ -21,6 +23,9 @@ export const SITE = {
   // Replace placeholder hrefs with your real URLs before deploying.
   contact: {
     email:        "jmykelvenz@gmail.com",
+    phone:        "+63 991 569 6218",
+    phoneHref:    "tel:+639915696218",
+    portfolio:    "https://jmykelvenz-portfolio.vercel.app",
     github:       "https://github.com/Jadehaerys",
     linkedin:     "https://linkedin.com/in/jade-mykel-r-ventic-71bb582a2",
     facebook:     "https://www.facebook.com/jade.mykel",
@@ -28,12 +33,13 @@ export const SITE = {
   },
 
   // ── SEO / OG defaults ─────────────────────
-  siteUrl:     "https://jadeventic.com",     // ← replace with your live URL
+  siteUrl:     "https://jmykelvenz-portfolio.vercel.app",
   ogImage:     "/og-image.png",              // ← replace with your OG image path
 
   // ── Navigation ────────────────────────────
   navLinks: [
     { label: "About",        href: "#about"        },
+    { label: "Experience",   href: "#experience"   },
     { label: "Projects",     href: "#other-projects" },
     { label: "Capabilities", href: "#capabilities"  },
     { label: "Contact",      href: "#contact"      },
@@ -45,7 +51,7 @@ export const TUON = {
   name:    "Tuon",
   tagline: "Study smarter. Learn faster.",
   url:     "https://tuon.net",
-  status:  "Launching",                      // e.g. "Launching", "Live", "Beta"
+  status:  "Live",                           // e.g. "Launching", "Live", "Beta"
 
   problem:
     "Most students don't have trouble accessing information. They have trouble retaining it. Passive reading and one-size-fits-all notes aren't enough. Studying needs to be active, targeted, and efficient.",
@@ -109,6 +115,7 @@ export const TUON = {
     "Auth, sessions, and account lifecycle management",
     "Deployed on production infrastructure (Vercel + Supabase)",
     "Privacy-conscious design and responsible data handling",
+    "1,000+ users in the first 3 months",
     "Structured for real launch, not just demonstration",
   ],
 };
@@ -206,40 +213,170 @@ export const PHILOSOPHY = [
 ];
 
 // ── Experience ──────────────────────────────
-export const EXPERIENCE = [
+// Source of truth: the Nov 2026 resume. Each bullet is a bold lead phrase plus the detail.
+export interface ExperienceBullet {
+  lead?: string;
+  text: string;
+}
+
+export interface ExperienceItem {
+  role:       string;
+  company:    string;
+  descriptor?: string;
+  location?:  string;
+  url?:       string;
+  type?:      string;
+  period:     string;
+  summary?:   string;
+  bullets:    ExperienceBullet[];
+}
+
+export const EXPERIENCE: ExperienceItem[] = [
   {
-    company:  "Prime AI LLC",
-    role:     "Software AI Developer",
-    period:   "August 2026 – Present",
-    location: "Remote",
-    type:     "Full-time Contract",
+    role:       "Software AI Developer",
+    company:    "Prime AI LLC",
+    descriptor: "US AI development agency",
+    location:   "Remote, United States",
+    type:       "Contract",
+    period:     "August 2026 to Present",
+    summary:
+      "Four client engagements, two live in production; Claude Code builder agents gated by separate reviewer agents.",
+    bullets: [
+      {
+        lead: "AI customer-support desk, live (US direct-response e-commerce group).",
+        text: "Reads Microsoft 365 mailboxes, pulls order and subscription context from Shopify, Recharge, Loop and Klaviyo, and drafts Claude replies that a human approves. Auto-send ships off behind two flags and a default-paused kill switch.",
+      },
+      {
+        lead: "Production reliability.",
+        text: "Cut a query from 16.9 s to 7 ms after it passed every test, then added a read-only SQL preflight on the real database and EXPLAIN ANALYZE on every query shape to the release process. Brought a regex over hostile email text from 34 s to about 360 ms on a 10 million character input, with timing tests.",
+      },
+      {
+        lead: "Sales ledger, live (same group).",
+        text: "Shopify and ClickBank ledger on a 15-minute pull, with refunds and chargebacks, reconciled against raw rows; the reconciliation caught three wrong founder-visible numbers.",
+      },
+      {
+        lead: "Voice agent, demoed.",
+        text: "Consent-gated checkout-recovery calls on Retell AI, shown to the founders on sample data.",
+      },
+      {
+        lead: "Cited-answer RAG assistant (physician-coaching company, client demo).",
+        text: "Hybrid retrieval (BM25 plus OpenAI embeddings) over calls, transcripts, emails and course material. Every answer cites its source line and is checked against what was retrieved. A 15-tool agent calls CRM and knowledge tools in parallel; Deepgram and ElevenLabs add voice.",
+      },
+      {
+        lead: "iPhone app in TestFlight (automotive finance coaching platform).",
+        text: "Led an Expo and React Native app that records deal conversations with the screen locked and feeds AI grading. Names and amounts are redacted before any model sees a transcript. 11+ TestFlight builds, plus Android (emulator, 12 of 17 flows pass) and Apple Watch (simulator) builds.",
+      },
+      {
+        lead: "Backend, email and push.",
+        text: "Run the inherited Node, Express and Postgres backend on Railway (28 migrations): staging first, production on explicit sign-off with a recorded rollback target. Resend for invites and password resets; an Expo push outbox with bounded retries, built and deployed behind a feature switch.",
+      },
+      {
+        lead: "Sales command centre (coaching company, inherited codebase, demo).",
+        text: "Built a call-grading engine that validates model output (unknown criteria rejected), extended the GoHighLevel and Stripe sold-versus-collected reconciliation with email and product-code matching, and fixed a sync that reported success while reading nothing.",
+      },
+      {
+        lead: "AI engineering practice.",
+        text: "Built a multi-agent build and review pipeline where a fixer never confirms its own fix, plus local-LLM tooling: verified quote extraction and an 8-task eval cut from real git history with deterministic graders.",
+      },
+    ],
   },
   {
-    company:  "Digital Benefits Pte. Ltd.",
-    role:     "Full Stack Developer",
-    period:   "May 2026 – Present",
-    location: "Remote",
-    type:     "Full-time",
+    role:       "Full Stack Developer",
+    company:    "Digital Benefits Pte. Ltd. (trading as WiBiz)",
+    descriptor: "Singapore software company building client platforms",
+    location:   "Remote, Singapore",
+    period:     "May 2026 to October 2026",
+    bullets: [
+      {
+        lead: "Five production products.",
+        text: "Built and shipped five multi-tenant client products on Node.js, Express, React, Next.js and PostgreSQL: live-music booking, bank and card-issuer golf concierge, golf club membership, referral-reseller sales and event ticketing. The booking platform served an ops team and about 100 musicians in four server-enforced roles.",
+      },
+      {
+        lead: "Security.",
+        text: "Found and fixed a critical cross-tenant data leak, closed stored XSS and OTP brute-force gaps, moved password hashing from SHA-256 to bcrypt, and closed a login timing oracle.",
+      },
+      {
+        lead: "Data integrity.",
+        text: "Made money and booking paths safe against double submits and retries: atomic update guards on invoice and contract signing and token redemption, idempotent cron jobs and commission calculation, and double-booking prevention on every write path.",
+      },
+      {
+        lead: "Integrations and AI.",
+        text: "Built Twilio WhatsApp reminders and a conversational bot whose confirm-back gate stops the LLM from acting on its own reading of free text. Added Claude and Groq assistants with tool calls and provider fallback, ElevenLabs voice mode, two-way CRM sync with workflow automation, and Stripe Checkout with signed webhooks.",
+      },
+      {
+        lead: "Delivery.",
+        text: "Rewrote a legacy native-http and MySQL app onto Express, Postgres and React in 2 days. Took a referral-reseller portal from MVP to production-ready in 3 days, then through a 30-case QA sprint with all cases passing.",
+      },
+    ],
   },
+  {
+    role:       "Founder and Developer",
+    company:    "Armonia Information Technology Services",
+    descriptor: "Self-employed, Liloan, Cebu",
+    url:        "armoniait.com",
+    period:     "April 2026 to Present",
+    bullets: [
+      {
+        text: "Registered IT and SaaS business. Developer of its AI study platform, Tuon (see Projects).",
+      },
+    ],
+  },
+  {
+    role:       "Freelance Web Developer",
+    company:    "Self-employed, Cebu, Philippines",
+    period:     "2024 to Present",
+    bullets: [
+      {
+        text: "Built responsive websites for local Cebu businesses, including e-commerce shops, restaurant sites and service platforms with custom checkout flows and SEO.",
+      },
+    ],
+  },
+];
+
+// ── Technical skills (resume) ────────────────
+export const SKILLS = [
+  { label: "AI and LLM",              items: "Claude API, OpenAI API, Groq, embeddings, hybrid RAG, pgvector, tool-calling agents, evals, MCP, local LLMs" },
+  { label: "Voice and messaging",     items: "Deepgram, ElevenLabs, Retell AI (pilot), Twilio WhatsApp, Resend, Expo push" },
+  { label: "Languages and web",       items: "TypeScript, JavaScript (Node.js), SQL, Swift, Python, React, Next.js, Vite, Express, Tailwind CSS" },
+  { label: "Data and cloud",          items: "PostgreSQL, Supabase, SQL migrations, row-level security, Railway, Vercel, Cloudflare R2, Docker" },
+  { label: "Mobile and integrations", items: "Expo, React Native, SwiftUI, watchOS, EAS, TestFlight, GoHighLevel, Stripe, Shopify" },
+  { label: "Testing and quality",     items: "Playwright, Vitest, Jest, PGlite, EXPLAIN ANALYZE, secret scanning" },
+];
+
+// ── Education, certifications and awards (resume) ──
+export const EDUCATION = {
+  degree:     "BS Information Technology",
+  school:     "University of Cebu Lapu-Lapu and Mandaue",
+  period:     "2023 to Expected 2027",
+  details:    "GWA: 1.3 (1.0 highest) | Dean's Lister | Student Leader / SBO",
+  highSchool: "Senior High: Graduated with Honors",
+};
+
+export const CERTIFICATIONS = [
+  "Anthropic Academy (May 2026): 7 courses including AI Fluency: Framework and Foundations (10/10), Building with the Claude API, Claude Code 101, Introduction to Agent Skills",
+  "Cisco Cybersecurity: Introduction to Cybersecurity",
+  "1st Place Champions, Paytaca Cash 3.0 Bitcoin Cash Hackathon (ReStart, blockchain rehabilitation credential platform)",
+  "4th Place, 12th UC Hackathon, ICT Congress, University of Cebu",
+  "3rd Place, Hackathon Challenge, CCS Innovation Days, UCLM",
 ];
 
 // ── About section ────────────────────────────
 export const ABOUT = {
   short:
-    "I'm a Software AI Developer at Prime AI LLC, a Full Stack Developer at Digital Benefits Pte. Ltd., and founder of Armonia Information Technology Services, based in Cebu, Philippines. My work centers on building full-stack applications, AI systems, and automation for businesses and enterprises: systems that save real hours, connect real data, and hold up under real usage, not just demos.",
+    "I'm an AI engineer based in Cebu, Philippines. At Prime AI LLC I build LLM products for clients: a human-approved AI support desk in production, a cited-answer RAG assistant, voice agents and an iPhone app in TestFlight. From May to October 2026 I was also a Full Stack Developer at Digital Benefits Pte. Ltd., where I built and shipped five multi-tenant client products. I also founded Armonia Information Technology Services, a registered IT and SaaS business.",
   extended: [
     "My team and I won Champions at the Paytaca CASH 3.0 Bitcoin Cash Hackathon 2026 with ReStart, a blockchain-powered rehabilitation credential platform we built in 48 hours. It is one of the projects I am most proud of, built under real pressure with real stakes.",
     "What I've found is that building software seriously is its own education. Every product decision forces clarity. Every integration teaches you something new. Every user interaction shows you where you made the wrong assumption.",
     "I work across the full product surface: frontend code, database design, API integrations, AI and automation pipelines, payment flows, deployment, and the operational discipline that any real system requires. Not because I can do everything perfectly, but because understanding the whole system makes every part of it better.",
   ],
   tags: [
-    "Software AI Developer",
-    "Full Stack Developer",
+    "AI Engineer",
+    "RAG & Agents",
+    "Voice AI",
+    "Mobile",
     "Founder",
     "Hackathon Champion",
-    "AI Systems & Automation",
     "Cebu, Philippines",
-    "Enterprise Solutions",
   ],
   // Profile photo placed in public/ProfilePic.jpg
   photo: "/ProfilePic.jpg" as string | null,
@@ -251,7 +388,7 @@ export const OTHER_PROJECTS = [
     title: "Tuon",
     slug: "tuon",
     description:
-      "An AI-powered study platform that turns any learning material, a typed topic, a PDF, or a YouTube link, into flashcards and quizzes. Reached 1,000+ users within the first three months. Built and shipped solo end to end: frontend, backend, AI integration, subscription billing, and production deployment on Vercel and Supabase.",
+      "An AI-powered study platform that generates flashcards and quizzes from typed topics, PDFs, or YouTube links, with an AI tutor chat, study decks, subscription billing, and production deployment end to end. 1,000+ users in the first 3 months.",
     url: TUON.url,
     role: "Founder & Developer",
     tags: ["React", "TypeScript", "Supabase", "Groq", "PayMongo", "Vercel"],
@@ -273,7 +410,7 @@ export const OTHER_PROJECTS = [
     description:
       "A bespoke operations platform for VAMP Productions, a Singapore-based live music agency, replacing a manual Excel-and-phone-call workflow. The ops team manages gigs end to end — creating events, slotting ~100 roster musicians through a lineup auto-fill engine, sending WhatsApp invitations via GoHighLevel, and tracking confirmations, declines, and two-cycle payment runs. Musicians get a self-service portal to view bookings, set availability, and message the team. Built around five role-scoped surfaces — Command Centre, Monthly Schedule, Gig Chats, Musician Portal, and Lineup Engine — with magic-link onboarding and role-based access (MASTER, OPS, DESIGNER, MUSICIAN).",
     url: "https://vamp.wibiz.ai",
-    role: "Lead Developer",
+    role: "Full Stack Developer",
     tags: ["Next.js 15", "TypeScript", "Prisma", "PostgreSQL", "Railway", "GoHighLevel"],
     status: "Live",
   },
@@ -283,7 +420,7 @@ export const OTHER_PROJECTS = [
     description:
       "A two-sided partner portal for an AI sales reseller program. Agents onboard and track leads, referral links, commissions, and their upline/downline team. Admins review and approve agents, attribute leads by referral code, and manage commission payouts. Webhook-driven sales events feed a payout state machine, with contacts, tags, and pipeline data synced to GoHighLevel.",
     url: "https://agents.autosales.wibiz.ai",
-    role: "Lead Developer",
+    role: "Full Stack Developer",
     tags: ["React", "TypeScript", "Express", "PostgreSQL", "GoHighLevel"],
     status: "Live",
   },
@@ -293,7 +430,7 @@ export const OTHER_PROJECTS = [
     description:
       "A premium golf club tee-time booking and membership management platform with three role-scoped surfaces: a passwordless member portal (magic-link) for requesting and tracking tee times, a passwordless course-staff portal for confirming or declining bookings, and an ops admin dashboard for managing bookings, members, courses, and approvals — with CRM automation running silently in the background.",
     url: "https://borderlessclub.wibiz.ai",
-    role: "Lead Developer",
+    role: "Full Stack Developer",
     tags: ["React", "TypeScript", "Express", "PostgreSQL", "Railway", "GoHighLevel"],
     status: "Live",
   },

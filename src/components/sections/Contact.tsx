@@ -56,9 +56,22 @@ export function Contact() {
             </div>
           </FadeIn>
 
+          <FadeIn delay={0.27}>
+            <p className="mt-4 font-body text-sm text-muted">
+              <a
+                href={SITE.contact.phoneHref}
+                className="hover:text-text transition-colors duration-200"
+              >
+                {SITE.contact.phone}
+              </a>
+              {" · "}
+              {SITE.location}
+            </p>
+          </FadeIn>
+
           {/* Social links */}
           <FadeIn delay={0.3}>
-            <div className="mt-10 flex items-center justify-center gap-4">
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
               {socials.map(({ name, href, icon, label }) => (
                 <a
                   key={name}

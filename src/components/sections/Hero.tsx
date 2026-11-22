@@ -81,7 +81,7 @@ export function Hero() {
           <motion.div variants={item} className="mb-6">
             <span className="inline-flex items-center gap-2 font-body font-semibold text-xs tracking-[0.14em] uppercase text-muted">
               <span className="block h-px w-6 bg-muted" aria-hidden="true" />
-              Software AI Developer · Full Stack Developer · Cebu, Philippines
+              {SITE.title} · {SITE.location}
             </span>
           </motion.div>
 
@@ -90,12 +90,12 @@ export function Hero() {
             variants={item}
             className="font-display font-extrabold text-5xl sm:text-6xl md:text-7xl lg:text-[82px] leading-[1.03] tracking-tight text-text mb-6"
           >
-            Building the{" "}
+            Building LLM{" "}
             <span
               className="relative inline-block"
               style={{ color: "var(--color-accent)" }}
             >
-              systems
+              products
               {/* Underline accent */}
               <span
                 className="absolute bottom-0 left-0 w-full h-0.5 rounded-full opacity-60"
@@ -103,7 +103,7 @@ export function Hero() {
                 aria-hidden="true"
               />
             </span>
-            {" "}businesses run on.
+            {" "}for clients.
           </motion.h1>
 
           {/* Subheadline */}
@@ -112,6 +112,14 @@ export function Hero() {
             className="font-body text-lg md:text-xl text-muted leading-relaxed max-w-2xl mb-10"
           >
             {SITE.subheadline}
+          </motion.p>
+
+          {/* Focus areas */}
+          <motion.p
+            variants={item}
+            className="font-body text-sm md:text-base font-semibold text-accent max-w-2xl -mt-6 mb-10"
+          >
+            {SITE.tagline}
           </motion.p>
 
           {/* CTAs */}

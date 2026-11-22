@@ -81,6 +81,10 @@
     .project-title { font-weight: 700; font-size: 9pt; }
     .project-meta { font-size: 8pt; color: #444; }
 
+    .role-title { font-size: 11pt; font-weight: 600; color: #1a6b73; margin-bottom: 1px; }
+    .tagline { font-size: 8.5pt; color: #555; margin-bottom: 4px; }
+    .item-note { font-size: 8.5pt; font-style: italic; color: #444; margin-bottom: 2px; }
+
     .download-btn {
       position: fixed;
       top: 16px;
@@ -124,10 +128,12 @@
   <div class="page">
 
     <div class="name">Jade Mykel R. Ventic</div>
+    <div class="role-title">AI Engineer</div>
+    <div class="tagline">LLM applications, RAG, agents, voice AI, mobile, integrations</div>
     <div class="contact">
       Cebu, Philippines &nbsp;|&nbsp;
       +63 991 569 6218 &nbsp;|&nbsp;
-      <a href="mailto:jmykelvenz@gmail.com">jmykelvenz@gmail.com</a> &nbsp;|&nbsp;
+      <a href="mailto:jmykelvenz@gmail.com">jmykelvenz@gmail.com</a><br>
       <a href="https://github.com/Jadehaerys">github.com/Jadehaerys</a> &nbsp;|&nbsp;
       <a href="https://jmykelvenz-portfolio.vercel.app">jmykelvenz-portfolio.vercel.app</a> &nbsp;|&nbsp;
       <a href="https://linkedin.com/in/jade-mykel-r-ventic-71bb582a2">linkedin.com/in/jade-mykel-r-ventic-71bb582a2</a>
@@ -135,71 +141,79 @@
 
     <div class="section">
       <div class="section-title">Summary</div>
-      <p style="font-size:8.5pt;">Software AI Developer building and shipping client-facing products end-to-end using AI-assisted workflows and modern full-stack development. Experienced across web applications, automation pipelines, AI integrations, and third-party API connections with no fixed tech stack constraint. Founder of Armonia Information Technology Services and creator of Tuon, an AI-powered study platform with 1,000+ users. Hackathon champion with production-shipped projects used by real clients.</p>
+      <p style="font-size:8.5pt;">AI engineer building LLM products for clients: a human-approved AI support desk in production, a cited-answer RAG assistant, voice agents and an iPhone app in TestFlight. Delivered five client products and founded an IT services business.</p>
     </div>
 
     <div class="section">
-      <div class="section-title">Work Experience</div>
+      <div class="section-title">Technical Skills</div>
+      <div class="skills-grid">
+        <div class="skill-row"><strong>AI and LLM:</strong> Claude API, OpenAI API, Groq, embeddings, hybrid RAG, pgvector, tool-calling agents, evals, MCP, local LLMs</div>
+        <div class="skill-row"><strong>Voice and messaging:</strong> Deepgram, ElevenLabs, Retell AI (pilot), Twilio WhatsApp, Resend, Expo push</div>
+        <div class="skill-row"><strong>Languages and web:</strong> TypeScript, JavaScript (Node.js), SQL, Swift, Python, React, Next.js, Vite, Express, Tailwind CSS</div>
+        <div class="skill-row"><strong>Data and cloud:</strong> PostgreSQL, Supabase, SQL migrations, row-level security, Railway, Vercel, Cloudflare R2, Docker</div>
+        <div class="skill-row"><strong>Mobile and integrations:</strong> Expo, React Native, SwiftUI, watchOS, EAS, TestFlight, GoHighLevel, Stripe, Shopify</div>
+        <div class="skill-row"><strong>Testing and quality:</strong> Playwright, Vitest, Jest, PGlite, EXPLAIN ANALYZE, secret scanning</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Experience</div>
 
       <div class="item">
         <div class="item-header">
           <span class="item-title">Software AI Developer</span>
-          <span class="item-date">August 2026 - Present</span>
+          <span class="item-date">August 2026 to Present</span>
         </div>
-        <div class="item-subtitle">Prime AI LLC | Remote, United States | Full-time Contract</div>
+        <div class="item-subtitle">Prime AI LLC | US AI development agency | Remote, United States | Contract</div>
+        <div class="item-note">Four client engagements, two live in production; Claude Code builder agents gated by separate reviewer agents.</div>
         <ul>
-          <li>Build and ship client-facing products end-to-end using AI-assisted development workflows with Claude Code as a primary force multiplier.</li>
-          <li>Work spans full-stack web applications, automation pipelines, and AI integrations across any required tech stack without constraint to a single framework.</li>
-          <li>Turn client requirements into production-ready software quickly, testing and iterating based on real feedback loops.</li>
+          <li><strong>AI customer-support desk, live (US direct-response e-commerce group).</strong> Reads Microsoft 365 mailboxes, pulls order and subscription context from Shopify, Recharge, Loop and Klaviyo, and drafts Claude replies that a human approves. Auto-send ships off behind two flags and a default-paused kill switch.</li>
+          <li><strong>Production reliability.</strong> Cut a query from 16.9 s to 7 ms after it passed every test, then added a read-only SQL preflight on the real database and EXPLAIN ANALYZE on every query shape to the release process. Brought a regex over hostile email text from 34 s to about 360 ms on a 10 million character input, with timing tests.</li>
+          <li><strong>Sales ledger, live (same group).</strong> Shopify and ClickBank ledger on a 15-minute pull, with refunds and chargebacks, reconciled against raw rows; the reconciliation caught three wrong founder-visible numbers.</li>
+          <li><strong>Voice agent, demoed.</strong> Consent-gated checkout-recovery calls on Retell AI, shown to the founders on sample data.</li>
+          <li><strong>Cited-answer RAG assistant (physician-coaching company, client demo).</strong> Hybrid retrieval (BM25 plus OpenAI embeddings) over calls, transcripts, emails and course material. Every answer cites its source line and is checked against what was retrieved. A 15-tool agent calls CRM and knowledge tools in parallel; Deepgram and ElevenLabs add voice.</li>
+          <li><strong>iPhone app in TestFlight (automotive finance coaching platform).</strong> Led an Expo and React Native app that records deal conversations with the screen locked and feeds AI grading. Names and amounts are redacted before any model sees a transcript. 11+ TestFlight builds, plus Android (emulator, 12 of 17 flows pass) and Apple Watch (simulator) builds.</li>
+          <li><strong>Backend, email and push.</strong> Run the inherited Node, Express and Postgres backend on Railway (28 migrations): staging first, production on explicit sign-off with a recorded rollback target. Resend for invites and password resets; an Expo push outbox with bounded retries, built and deployed behind a feature switch.</li>
+          <li><strong>Sales command centre (coaching company, inherited codebase, demo).</strong> Built a call-grading engine that validates model output (unknown criteria rejected), extended the GoHighLevel and Stripe sold-versus-collected reconciliation with email and product-code matching, and fixed a sync that reported success while reading nothing.</li>
+          <li><strong>AI engineering practice.</strong> Built a multi-agent build and review pipeline where a fixer never confirms its own fix, plus local-LLM tooling: verified quote extraction and an 8-task eval cut from real git history with deterministic graders.</li>
         </ul>
       </div>
 
       <div class="item">
         <div class="item-header">
           <span class="item-title">Full Stack Developer</span>
-          <span class="item-date">May 2026 - Present</span>
+          <span class="item-date">May 2026 to October 2026</span>
         </div>
-        <div class="item-subtitle">Digital Benefits Pte. Ltd. | Remote, Singapore | Full-time</div>
+        <div class="item-subtitle">Digital Benefits Pte. Ltd. (trading as WiBiz) | Singapore software company building client platforms | Remote, Singapore</div>
         <ul>
-          <li>Build and maintain multi-tenant production SaaS applications using React, TypeScript, Node.js, PostgreSQL, and Railway.</li>
-          <li>Lead developer on AutoSales AI (reseller portal with GHL CRM sync, referral attribution, commission tracking) and BorderlessClub (golf club membership platform with magic-link portals).</li>
-          <li>Built VAMP Productions: gig management platform for a live music agency with WhatsApp automation via GoHighLevel API and Make.com webhooks.</li>
-          <li>Part of a three-person dev approval team reviewing all handovers before deployment.</li>
+          <li><strong>Five production products.</strong> Built and shipped five multi-tenant client products on Node.js, Express, React, Next.js and PostgreSQL: live-music booking, bank and card-issuer golf concierge, golf club membership, referral-reseller sales and event ticketing. The booking platform served an ops team and about 100 musicians in four server-enforced roles.</li>
+          <li><strong>Security.</strong> Found and fixed a critical cross-tenant data leak, closed stored XSS and OTP brute-force gaps, moved password hashing from SHA-256 to bcrypt, and closed a login timing oracle.</li>
+          <li><strong>Data integrity.</strong> Made money and booking paths safe against double submits and retries: atomic update guards on invoice and contract signing and token redemption, idempotent cron jobs and commission calculation, and double-booking prevention on every write path.</li>
+          <li><strong>Integrations and AI.</strong> Built Twilio WhatsApp reminders and a conversational bot whose confirm-back gate stops the LLM from acting on its own reading of free text. Added Claude and Groq assistants with tool calls and provider fallback, ElevenLabs voice mode, two-way CRM sync with workflow automation, and Stripe Checkout with signed webhooks.</li>
+          <li><strong>Delivery.</strong> Rewrote a legacy native-http and MySQL app onto Express, Postgres and React in 2 days. Took a referral-reseller portal from MVP to production-ready in 3 days, then through a 30-case QA sprint with all cases passing.</li>
         </ul>
       </div>
 
       <div class="item">
         <div class="item-header">
           <span class="item-title">Founder and Developer</span>
-          <span class="item-date">April 2026 - Present</span>
+          <span class="item-date">April 2026 to Present</span>
         </div>
-        <div class="item-subtitle">Armonia Information Technology Services | Liloan, Cebu | armoniait.com</div>
+        <div class="item-subtitle">Armonia Information Technology Services | Self-employed, Liloan, Cebu | armoniait.com</div>
         <ul>
-          <li>Founded and operate a BIR-registered IT and SaaS business. Lead developer of Tuon, an AI study platform with 1,000+ users, subscription billing, and LLM integrations.</li>
+          <li>Registered IT and SaaS business. Developer of its AI study platform, Tuon (see Projects).</li>
         </ul>
       </div>
 
       <div class="item">
         <div class="item-header">
           <span class="item-title">Freelance Web Developer</span>
-          <span class="item-date">2024 - Present</span>
+          <span class="item-date">2024 to Present</span>
         </div>
-        <div class="item-subtitle">Remote / Cebu, Philippines</div>
+        <div class="item-subtitle">Self-employed, Cebu, Philippines</div>
         <ul>
-          <li>Built responsive websites for local Cebu businesses including e-commerce shops, restaurant sites, and service platforms with custom checkout flows and SEO optimization.</li>
+          <li>Built responsive websites for local Cebu businesses, including e-commerce shops, restaurant sites and service platforms with custom checkout flows and SEO.</li>
         </ul>
-      </div>
-    </div>
-
-    <div class="section">
-      <div class="section-title">Technical Skills</div>
-      <div class="skills-grid">
-        <div class="skill-row"><strong>Frontend:</strong> React, Next.js, Vite, TypeScript, JavaScript, HTML5, CSS3, Tailwind CSS, Framer Motion</div>
-        <div class="skill-row"><strong>Backend:</strong> Node.js, Express, REST APIs, Webhooks, PHP, Laravel, Python</div>
-        <div class="skill-row"><strong>Databases:</strong> PostgreSQL, MySQL, SQLite, Supabase, Prisma ORM, Drizzle ORM</div>
-        <div class="skill-row"><strong>AI and Integrations:</strong> Groq API, OpenAI API, Google AI SDK, ElevenLabs, Claude API, GoHighLevel API, Make.com, Stripe, PayMongo, AWS S3</div>
-        <div class="skill-row"><strong>AI Infrastructure:</strong> RAG pipelines, vector embeddings, document ingestion, MCP (Model Context Protocol) servers, AI agents</div>
-        <div class="skill-row"><strong>DevOps and Tools:</strong> Vercel, Railway, Cloudflare, Git, GitHub, Figma</div>
       </div>
     </div>
 
@@ -208,53 +222,23 @@
 
       <div class="project-item">
         <div class="project-header">
-          <span class="project-title">ReStart - Blockchain Rehabilitation Credentials</span>
-          <span class="project-meta">restart-bch.vercel.app | Developer | Next.js, React, Supabase, Bitcoin Cash, CashScript, CashTokens</span>
+          <span class="project-title">Tuon: AI Study Platform</span>
+          <span class="project-meta">Founder and Developer | React, TypeScript, Supabase, Groq, PayMongo, Vercel | tuon.net</span>
         </div>
         <ul>
-          <li>1st Place Champions, Paytaca Cash 3.0 Bitcoin Cash Hackathon. Writes verified rehabilitation milestones permanently to the Bitcoin Cash blockchain via CashScript smart contracts. Tamper-proof public credential links verifiable against the blockchain with no login or middleman.</li>
+          <li>Generates flashcards and quizzes from typed topics, PDFs or YouTube links, with an AI tutor chat, study decks, subscription billing and production deployment end to end. 1,000+ users in the first 3 months.</li>
         </ul>
       </div>
 
       <div class="project-item">
         <div class="project-header">
-          <span class="project-title">Tuon - AI Study Platform</span>
-          <span class="project-meta">tuon.net | Founder and Developer | React, TypeScript, Supabase, Groq, PayMongo, Vercel</span>
+          <span class="project-title">ReStart: Blockchain Rehabilitation Credentials</span>
+          <span class="project-meta">Developer | Next.js, React, Supabase, Bitcoin Cash, CashScript, CashTokens | restart-bch.vercel.app</span>
         </div>
         <ul>
-          <li>Generates flashcards and quizzes from typed topics, PDFs, or YouTube links. 1,000+ users in first 3 months. Subscription billing, AI tutor chat, study decks, and production deployment end-to-end.</li>
+          <li>1st place at the Paytaca Cash 3.0 hackathon. Writes verified rehabilitation milestones to the Bitcoin Cash blockchain through CashScript smart contracts, with public credential links anyone can verify.</li>
         </ul>
       </div>
-
-      <div class="project-item">
-        <div class="project-header">
-          <span class="project-title">VAMP Productions Platform</span>
-          <span class="project-meta">vamp.wibiz.ai | Lead Developer | Next.js 15, TypeScript, Prisma, PostgreSQL, Railway, GoHighLevel</span>
-        </div>
-        <ul>
-          <li>End-to-end gig management for a Singapore live music agency with 100+ roster musicians. WhatsApp invitation automation and webhook-driven confirmation tracking via GoHighLevel and Make.com.</li>
-        </ul>
-      </div>
-
-      <div class="project-item">
-        <div class="project-header">
-          <span class="project-title">BizConnect360</span>
-          <span class="project-meta">scale360.wibiz.ai | Full Stack Developer | React 18, TypeScript, Drizzle ORM, PostgreSQL, AWS S3, Stripe, ElevenLabs</span>
-        </div>
-        <ul>
-          <li>Multi-tenant business platform with multi-LLM AI routing, ElevenLabs voice AI, Stripe billing, DocuSeal e-signatures, and AWS S3 file storage.</li>
-        </ul>
-      </div>
-      <div class="project-item">
-        <div class="project-header">
-          <span class="project-title">BorderlessClub</span>
-          <span class="project-meta">borderlessclub.wibiz.ai | Lead Developer | React, TypeScript, Express, PostgreSQL, Railway, GoHighLevel</span>
-        </div>
-        <ul>
-          <li>Premium golf club tee-time booking and membership platform with three role-scoped portals: passwordless member portal (magic-link), course-staff confirmation portal, and ops admin dashboard. Background CRM automation via GoHighLevel.</li>
-        </ul>
-      </div>
-
     </div>
 
     <div class="section">
@@ -262,20 +246,20 @@
       <div class="item">
         <div class="item-header">
           <span class="item-title">BS Information Technology</span>
-          <span class="item-date">2023 - Present</span>
+          <span class="item-date">2023 to Expected 2027</span>
         </div>
-        <div class="item-subtitle">University of Cebu Lapu-Lapu and Mandaue | GWA: 1.3 | Dean's Lister | Student Leader / SBO | Senior High: Graduated with Honors</div>
+        <div class="item-subtitle">University of Cebu Lapu-Lapu and Mandaue | GWA: 1.3 (1.0 highest) | Dean's Lister | Student Leader / SBO<br>Senior High: Graduated with Honors</div>
       </div>
     </div>
 
     <div class="section">
       <div class="section-title">Certifications and Awards</div>
       <ul>
-        <li>Anthropic Academy (May 2026) - 7 courses including AI Fluency: Framework and Foundations (10/10), Building with the Claude API, Claude Code 101, Introduction to Agent Skills</li>
+        <li>Anthropic Academy (May 2026): 7 courses including AI Fluency: Framework and Foundations (10/10), Building with the Claude API, Claude Code 101, Introduction to Agent Skills</li>
         <li>Cisco Cybersecurity: Introduction to Cybersecurity</li>
-        <li>1st Place Champions - Paytaca Cash 3.0 Bitcoin Cash Hackathon (ReStart - blockchain rehabilitation credential platform)</li>
-        <li>4th Place, 12th UC Hackathon - ICT Congress, University of Cebu</li>
-        <li>3rd Place, Hackathon Challenge - CCS Innovation Days, UCLM</li>
+        <li>1st Place Champions, Paytaca Cash 3.0 Bitcoin Cash Hackathon (ReStart, blockchain rehabilitation credential platform)</li>
+        <li>4th Place, 12th UC Hackathon, ICT Congress, University of Cebu</li>
+        <li>3rd Place, Hackathon Challenge, CCS Innovation Days, UCLM</li>
       </ul>
     </div>
 
