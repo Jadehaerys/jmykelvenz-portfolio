@@ -25,7 +25,7 @@ export const SITE = {
     email:        "jmykelvenz@gmail.com",
     phone:        "+63 991 569 6218",
     phoneHref:    "tel:+639915696218",
-    portfolio:    "https://jmykelvenz-portfolio.vercel.app",
+    portfolio:    "https://jade.armoniait.com",
     github:       "https://github.com/Jadehaerys",
     linkedin:     "https://linkedin.com/in/jade-mykel-r-ventic-71bb582a2",
     facebook:     "https://www.facebook.com/jade.mykel",
@@ -33,7 +33,7 @@ export const SITE = {
   },
 
   // ── SEO / OG defaults ─────────────────────
-  siteUrl:     "https://jmykelvenz-portfolio.vercel.app",
+  siteUrl:     "https://jade.armoniait.com",
   ogImage:     "/og-image.png",              // ← replace with your OG image path
 
   // ── Navigation ────────────────────────────
