@@ -29,7 +29,7 @@ export const SITE = {
     github:       "https://github.com/Jadehaerys",
     linkedin:     "https://linkedin.com/in/jade-mykel-r-ventic-71bb582a2",
     facebook:     "https://www.facebook.com/jade.mykel",
-    businessSite: "https://armoniait.com",
+    businessSite: "https://www.armoniait.com",
   },
 
   // ── SEO / OG defaults ─────────────────────
@@ -313,7 +313,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     role:       "Founder and Developer",
     company:    "Armonia Information Technology Services",
     descriptor: "Self-employed, Liloan, Cebu",
-    url:        "armoniait.com",
+    url:        "www.armoniait.com",
     period:     "April 2026 to Present",
     bullets: [
       {
@@ -511,7 +511,7 @@ export const OTHER_PROJECTS = [
     title: "Armonia",
     description:
       "Company website for Armonia Information Technology Services — a DTI-registered IT services firm based in Liloan, Cebu. Showcases the company's services, project portfolio, compliance credentials, and contact information. Built to communicate professionalism and reliability for a technology-driven business serving local and national clients.",
-    url: "https://armoniait.com",
+    url: "https://www.armoniait.com",
     role: "Founder & Developer",
     tags: ["Next.js", "TypeScript", "Tailwind CSS"],
     status: "Live",
